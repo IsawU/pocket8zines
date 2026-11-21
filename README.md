@@ -69,6 +69,8 @@ You can keep making edits. Just remember to compile to PDF twice after any�
 
 Using `template` allows you to create zines as you normally would any other Typst document.
 
+_See [`examples/template.typ`](examples/template.typ)._
+
 Invoking `#show: template()` in a document creates a page where the zine will be laid out
 and sets up the following pages to have the correct size of one zine panel.
 Compile that document to a PDF file, pass its path to `#show: template(pdf: path("the-file.pdf"))`
@@ -123,6 +125,8 @@ The PDF pages must be the correct size for the zine.
 
 Using `zine` lets you pass content positionally to create your zine.
 
+_See [`examples/zine.typ`](examples/zine.typ)._
+
 By default content will be wrapped in panel‑sized boxes.
 If you specify `freeform: true`, you can pass arbitrarily sized content,
 that will be laid out side by side.
@@ -174,6 +178,8 @@ Pass `stroke` type value to set all strokes or pass a `dictionary` with any�
 - `centerline` The one long fold line.
 - `cut` The part of centerline that you need to cut while folding.
 - `rest` The default for any strokes that you didn't specify.
+
+_See [`examples/strokes.typ`](examples/strokes.typ)._
 
 #### `strokes-back`
 

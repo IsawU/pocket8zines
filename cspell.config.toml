@@ -13,4 +13,5 @@ words = [
 ignoreRegExpList = [
   "\\.hline\\(",
   "\\.vline\\(",
+  "pagebreak\\(",
 ]

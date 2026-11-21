@@ -1,5 +1,6 @@
 set default-list
 
+alias bra := build-readme-assets
 alias bz := build-zine
 
 # GROUP package-assets
@@ -9,6 +10,18 @@ alias bz := build-zine
 build-thumbnail:
     typst compile template/main.typ --pages 1 --ppi 250 thumbnail.png
     oxipng thumbnail.png
+
+# GROUP readme-assets
+
+# Build all README assets.
+[group('readme-assets')]
+[parallel]
+build-readme-assets: build-banner
+
+# Build banner.
+[group('readme-assets')]
+build-banner:
+    typst compile banner/banner.typ --pages 1 banner/banner.svg
 
 # GROUP pocket8zines
 

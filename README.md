@@ -1,5 +1,7 @@
 # pocket8zines
 
+![pocket 8 zines banner](banner/banner.svg)
+
 _Create tiny 8‑page zines from a single sheet of paper._
 
 Inspired by [this blog post](https://krthr.co/paper-folds-and-whats-new-in-fanzines-app/)

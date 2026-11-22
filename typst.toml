@@ -3,7 +3,7 @@ name = "pocket8zines"
 version = "0.1.0"
 entrypoint = "src/lib.typ"
 description = "Create tiny 8‑page zines from a single sheet of paper."
-exclude = [ "/banner", "/examples" ]
+exclude = [ "/banner", "/examples", "/guide" ]
 
 [template]
 path = "template"

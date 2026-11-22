@@ -55,6 +55,12 @@ Or begin with this example `template` usage:
 You can keep making edits. Just remember to compile to PDF twice after any edits.
 [_Building zines &rarr;_](#building-zines)
 
+Print the first page of the compiled PDF and fold it like so:
+
+![Fold paper in half, short side towards short side. Fold it once again in the same direction. Now fold the whole thing in the other direction. Unfold. You should have the original paper with creases revealing eight panels of equal size. Push the short sides of the paper towards one another to form a peak from the middle four panels. Flatten the sides of the peak together perpendicular to the side panels to form an upside down letter T silhouette. Cut along the crease running through the middle of the peak. Prefer to cut slightly further into the side panels, rather than stopping short. You should now have upside down T with two independent peaks. Pull these peaks apart along their ridge and fold the side panels together at the long center crease to form a tall plus shape (when viewed from the top). Fold the arms of the plus together around its center to form the booklet.](guide/guide.svg)
+
+**TIP:** Glue together to prevent the zine from unfolding and to make the pages feel more sturdy.
+
 ## Table of contents
 
 - Usage

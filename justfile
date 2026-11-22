@@ -16,12 +16,17 @@ build-thumbnail:
 # Build all README assets.
 [group('readme-assets')]
 [parallel]
-build-readme-assets: build-banner
+build-readme-assets: build-banner build-guide
 
 # Build banner.
 [group('readme-assets')]
 build-banner:
     typst compile banner/banner.typ --pages 1 banner/banner.svg
+
+# Build the folding guide.
+[group('readme-assets')]
+build-guide:
+    typst compile guide/guide.typ --pages 1 guide/guide.svg
 
 # GROUP pocket8zines
 

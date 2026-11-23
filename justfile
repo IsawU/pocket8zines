@@ -2,6 +2,14 @@ set default-list
 
 alias bz := build-zine
 
+# GROUP package-assets
+
+# Build template thumbnail.
+[group('package-assets')]
+build-thumbnail:
+    typst compile template/main.typ --pages 1 --ppi 250 thumbnail.png
+    oxipng thumbnail.png
+
 # GROUP pocket8zines
 
 # Build zine from source in two steps.

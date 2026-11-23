@@ -4,3 +4,8 @@ version = "0.1.0"
 entrypoint = "src/lib.typ"
 description = "Create tiny 8‑page zines from a single sheet of paper."
 exclude = [ "/examples" ]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

@@ -228,3 +228,4 @@ typst compile main.typ main.pdf
 - [Tinymist](https://github.com/Myriad-Dreamin/tinymist) as language server for development
   and for doc comment conventions
 - [CSpell](https://github.com/streetsidesoftware/cspell) for spellchecking
+- [tomlq](https://github.com/cryptaliagy/tomlq) to read information from `typst.toml` in commands

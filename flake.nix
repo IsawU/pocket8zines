@@ -15,16 +15,20 @@
     in {
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = with pkgs; [
+          cspell
           just
           oxipng
+          tomlq
           typst
           typst-package-check.packages.${system}.default
           typstyle
           tytanic.packages.${system}.default
         ];
         shellHook = ''
+          echo "cspell $(cspell --version)"
           just --version
           oxipng --version
+          tq --version
           typst --version
           echo "typst-package-check $(typst-package-check version)"
           typstyle -V

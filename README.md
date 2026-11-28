@@ -1,6 +1,67 @@
 # pocket8zines
 
-Create tiny 8‑page zines from a single sheet of paper.
+_Create tiny 8‑page zines from a single sheet of paper._
+
+Inspired by [this blog post](https://krthr.co/paper-folds-and-whats-new-in-fanzines-app/)
+and consecutively discovering [Pocketmod](https://pocketmod.com/),
+I got inspired to build this package that does the layout for you.
+
+---
+
+- **Utilizes normal Typst pagination**
+  _Text can flow from one page to another._
+- **Allows combined pages**
+  _Your cover art, table, or centerfold can run uninterrupted without complicated workarounds._
+
+---
+
+You can use this package in three ways:
+
+- Use `template` to create your zine similarly to any other Typst document. [_Learn more &rarr;_](#using-template)
+- Use `preview` to lay out zines from prepared PDF documents. [_Learn more &rarr;_](#using-preview)
+- Use `zine` to create zines by passing zine pages directly. [_Learn more &rarr;_](#using-zine)
+
+Get started with:
+
+```sh
+typst init @preview/pocket8zines:0.1.0
+```
+
+Or begin with this example `template` usage:
+
+```typ
+#import "@preview/pocket8zines:0.1.0": template
+
+#set page(margin: 10mm, flipped: true) // Set up combined page.
+
+#show: template(
+  // pdf: path("main.pdf"),
+)
+
+#set page(margin: 5mm) // Set up individual pages.
+
+// Write your document content here as you normally would.
+```
+
+1. Continue writing your document content as you normally would.
+2. Compile to `main.pdf`.
+   _If you're on the Typst app, you'll have to upload the PDF to the project files every time._
+3. Uncomment `pdf: path("main.pdf")`.
+4. Compile again to `main.pdf`.
+5. Your laid out zine is on the first page of the PDF.
+
+You can keep making edits. Just remember to compile to PDF twice after any edits.
+[_Building zines &rarr;_](#building-zines)
+
+## Table of contents
+
+- Usage
+  - [Using `template`](#using-template)
+  - [Using `preview`](#using-preview)
+  - [Using `zine`](#using-zine)
+  - [Configuring zines](#configuring-zines)
+  - [Building zines](#building-zines)
+- [Package development](#package-development)
 
 ## Usage
 
@@ -118,6 +179,25 @@ Pass `stroke` type value to set all strokes or pass a `dictionary` with any�
 
 Pass `true` to place strokes on a separate page for two‑sided printing
 to hide them on the back side.
+
+### Building zines
+
+Typical `template` usage expects that you compile your document to PDF
+and feed the result back to the function.
+This recursive nature of things means the document you actually want with the laid out zine
+is always lagging one compilation behind the content itself.
+After making any changes you need to build the document twice.
+Once to render the content pages and again to lay out the zine from the PDF pages.
+
+The PDF file must exist or the build will fail,
+but the file can be completely empty (does not need to be a valid PDF for the build to succeed).
+It is possible to build a zine from scratch without any interventions with:
+
+```sh
+touch main.pdf
+typst compile main.typ main.pdf
+typst compile main.typ main.pdf
+```
 
 ## Package development
 

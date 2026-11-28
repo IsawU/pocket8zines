@@ -4,9 +4,12 @@ version = "0.2"
 language = "en"
 words = [
   "Oxipng",
+  "Tinymist",
   "Typst",
   "typstyle",
   "Tytanic",
 ]
 ignoreRegExpList = [
+  "\\.hline\\(",
+  "\\.vline\\(",
 ]

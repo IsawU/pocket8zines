@@ -94,7 +94,8 @@ You can also pass a `dictionary` with keys:
 - `start` The 1‑indexed PDF page to lay out first.
   The default `auto` will set this to either 2 or 3 if `strokes-back` is `true`.
 - `pages` The number of pages to lay out.
-  The default `auto` will set this to 8.
+  The default `auto` will try to get the number of pages in the PDF file
+  and attempt to fill the zine panels.
 
 #### `start-at`
 

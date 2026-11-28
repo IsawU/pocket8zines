@@ -1,5 +1,6 @@
 /// Preview PDF~file as~a~zine.
 
+#import "pdf.typ": get-page-count
 #import "zine/zine.typ": zine
 
 /// Decode `pdf`~argument from~different forms.
@@ -17,7 +18,10 @@
   let start-value = if start-value != auto { start-value } else { if strokes-back { 3 } else { 2 } }
 
   let pages-value = value.at("pages", default: auto)
-  let pages-value = if pages-value != auto { pages-value } else { 8 }
+  let pages-value = if pages-value != auto { pages-value } else {
+    let pages = if path-value == none { 0 } else { get-page-count(path-value) }
+    calc.max(0, pages + 0 - (start-value - 1))
+  }
 
   return (
     path: path-value,

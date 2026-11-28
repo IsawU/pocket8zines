@@ -4,11 +4,34 @@ Create tiny 8‑page zines from a single sheet of paper.
 
 ## Usage
 
+### Using `preview`
+
+Use `preview` to lay out prepared PDF documents as zines.
+
+Pass path to your PDF file in `preview(pdf: path("the-file.pdf"))`.
+The PDF pages must be the correct size for the zine.
+[_Configuring zines &rarr;_](#configuring-zines)
+
+```typ
+#import "@preview/pocket8zines:0.1.0": preview
+
+#set page(margin: 10mm, flipped: true)
+
+#preview(
+  pdf: (
+    path: path("document.pdf"),
+    start: 1,
+  ),
+)
+```
+
 ### Using `zine`
 
 Using `zine` lets you pass content positionally to create your zine.
 
-Content will be wrapped in panel‑sized boxes.
+By default content will be wrapped in panel‑sized boxes.
+If you specify `freeform: true`, you can pass arbitrarily sized content,
+that will be laid out side by side.
 [_Configuring zines &rarr;_](#configuring-zines)
 
 ```typ
@@ -25,11 +48,27 @@ Content will be wrapped in panel‑sized boxes.
 
 ### Configuring zines
 
+#### `pdf`
+
+Components that take `pdf` as an argument lay out your PDF file as a zine.
+Files must be passed with a `path` constructor like `path("path-to-file.pdf")`.
+The file must exist or build will fail.
+By default path is `none` which will render layout hints.
+
+You can also pass a `dictionary` with keys:
+
+- `path` The path to your PDF file as described above.
+- `start` The 1‑indexed PDF page to lay out first.
+  The default `auto` will set this to either 2 or 3 if `strokes-back` is `true`.
+- `pages` The number of pages to lay out.
+  The default `auto` will set this to 8.
+
 #### `start-at`
 
 Offset where the layout starts.
 Default `0` starts the layout from the front cover page.
-For example you can pass `start-at: -1` to start the layout on the back cover page.
+If you want a continuous cover art (back + front),
+you can pass `start-at: -1` to start the layout on the back cover page.
 
 #### `stroke`
 

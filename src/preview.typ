@@ -1,0 +1,74 @@
+/// Preview PDF~file as~a~zine.
+
+#import "zine/zine.typ": zine
+
+/// Decode `pdf`~argument from~different forms.
+#let decode-pdf-argument(value, strokes-back: false) = {
+  if type(value) != dictionary {
+    return decode-pdf-argument(
+      (path: value),
+      strokes-back: strokes-back,
+    )
+  }
+
+  let path-value = value.at("path", default: none)
+
+  let start-value = value.at("start", default: auto)
+  let start-value = if start-value != auto { start-value } else { if strokes-back { 3 } else { 2 } }
+
+  let pages-value = value.at("pages", default: auto)
+  let pages-value = if pages-value != auto { pages-value } else { 8 }
+
+  return (
+    path: path-value,
+    start: start-value,
+    pages: pages-value,
+  )
+}
+
+/// Create zines from~prepared PDF~files.
+///
+/// By~default `pdf` is~`none`, rendering a~blank zine with~page hints.
+///
+/// - pdf (path, dictionary, none): PDF~file to~lay~out. This~can~be one~of:
+///   - `none` to~render template hints. _(default)_
+///   - `path("path-to-your-file.pdf")` to~lay~out.
+///   - `dictionary` of~the~following:
+///     - `path` The~path to~your PDF~file or~`none` by~default.
+///     - `start` The~1‑indexed PDF page to~start the~layout~on.
+///       Overrides default `auto` where `start` is~either~2 or~3 if~`strokes-back` is~`true`.
+///     - `pages` The~number of~pages to~lay~out.
+///       Overrides default `auto` detection of~PDF page count.
+/// - start-at (int): Offset the~first panel placed.
+/// - stroke (stroke, none): Zine strokes setup. This~can~be:
+///   - `none` for~no~strokes.
+///   - any `stroke` to~apply it~around all~panels.
+///   - `dictionary` where the~above values can~be~assigned to:
+///     - `trim` The~outside trim stroke just inside the~page margins.
+///     - `fold` The~three short fold lines.
+///     - `centerline` The~one long fold line.
+///     - `cut` The~line along the~centerline that~should be~cut.
+///     - `rest` The~default value for~all of~the~above that~are~not~specified.
+/// - strokes-back (bool): Place strokes on~a~second page for~two‑sided printing.
+///
+/// -> content
+#let preview(
+  pdf: none,
+  start-at: 0,
+  stroke: 0.5pt + black.transparentize(90%),
+  strokes-back: false,
+) = {
+  let pdf = decode-pdf-argument(pdf, strokes-back: strokes-back)
+
+  let preview-page(page) = image(pdf.path, page: page + pdf.start, fit: "contain")
+
+  zine(
+    ..if pdf == none { () } else { range(pdf.pages).map(i => preview-page(i)) },
+
+    freeform: true,
+    start-at: start-at,
+
+    strokes-back: strokes-back,
+    stroke: stroke,
+  )
+}

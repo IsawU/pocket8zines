@@ -30,7 +30,14 @@
 /// Fragments are~laid~out counterclockwise around the~page, from~front to~back.
 /// Change the~first panel placed with `start-at`.
 ///
+/// Fragments are~by~default laid~out automatically in~panel‑sized boxes (1~fragment = 1~panel).
+/// If~`freeform` is~`true` fragments are~laid out~continuously using their~inherent size.
+/// This~way you~can~for~example have~the~front and~back cover as~one continuous page
+/// or~create continuous centerfolds.
+///
 /// - fragments (arguments): Pass `content` positionally.
+/// - freeform (bool): By~default (`false`) fragments will~be~wrapped in~panel‑sized boxes.
+///   When~this~is~overridden with~`true`, fragments are~laid~out according to~their inherent sizes.
 /// - start-at (int): Offset the~first panel placed.
 /// - stroke (stroke, none): Zine strokes setup. This~can~be:
 ///   - `none` for~no~strokes.
@@ -47,6 +54,7 @@
 #let zine(
   ..fragments,
 
+  freeform: false,
   start-at: 0,
 
   strokes-back: false,
@@ -56,7 +64,13 @@
 
   // Render zine pages.
   layout.panel-layout(panel-size => {
-    let spans = layout.fragments-paged(..fragments, panel-size: panel-size, start: start-at)
+    let spans = (
+      if not freeform {
+        layout.fragments-paged(..fragments, panel-size: panel-size, start: start-at)
+      } else {
+        layout.fragments-continuous(..fragments, panel-size: panel-size, start: start-at)
+      }
+    )
 
     // Place spans.
     linear-spans(panel-size, spans)

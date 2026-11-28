@@ -2,9 +2,11 @@
 ///
 /// Provided functions:
 ///
+/// - `preview` Create zines from~prepared PDF~files.
 /// - `zine` Create zines from~content.
 /// - `panel-size` Get~the~size of~one~zine panel at~current location in~the~document.
 
+#import "preview.typ": preview
 #import "zine/zine.typ": panel-size, zine
 
 // TODO: binding side

@@ -4,6 +4,39 @@ Create tiny 8‑page zines from a single sheet of paper.
 
 ## Usage
 
+### Using `template`
+
+Using `template` allows you to create zines as you normally would any other Typst document.
+
+Invoking `#show: template()` in a document creates a page where the zine will be laid out
+and sets up the following pages to have the correct size of one zine panel.
+Compile that document to a PDF file, pass its path to `#show: template(pdf: path("the-file.pdf"))`
+and compile again to get a PDF with the laid out zine.
+[_Configuring zines &rarr;_](#configuring-zines)
+
+```typ
+#import "@preview/pocket8zines:0.1.0": template
+
+#set page(margin: 10mm, flipped: true) // Set up combined page.
+
+#show: template(
+  // pdf: "main.pdf", // Uncomment this line after building the PDF.
+)
+
+#set page() // Set up individual pages.
+
+// Write your document content here as you normally would.
+```
+
+You can create single‑page covers or centerfolds by setting up custom page size.
+You can use `panel-size()` for that.
+
+```typ
+#context page(width: panel-size().width * 2)[
+  CENTERFOLD
+]
+```
+
 ### Using `preview`
 
 Use `preview` to lay out prepared PDF documents as zines.

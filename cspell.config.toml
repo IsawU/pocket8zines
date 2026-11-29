@@ -10,6 +10,9 @@ words = [
   "typstyle",
   "Tytanic",
 ]
+ignoreWords = [
+  "IsawU",
+]
 ignoreRegExpList = [
   "\\.hline\\(",
   "\\.vline\\(",

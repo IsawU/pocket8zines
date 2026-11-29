@@ -15,8 +15,9 @@ ignoreWords = [
   "IsawU",
 ]
 ignoreRegExpList = [
-  "\\.hline\\(",
-  "\\.vline\\(",
+  "\\.hline",
+  "\\.vline",
   "pagebreak\\(",
+  "repr\\(",
   "typstyle --inplace",
 ]

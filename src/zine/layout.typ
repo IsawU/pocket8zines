@@ -2,11 +2,24 @@
 
 #let panel-size-state = state("8zines-panel-size", (width: 0pt, height: 0pt))
 
+/// Return value based on~direction.
+#let directional(direction, ..args) = {
+  let dir = repr(direction)
+  let axis = direction.axis()
+  return args.at(dir, default: args.at(axis, default: args.at("rest", default: none)))
+}
+
+/// Get number of~panel columns for~layout direction.
+#let columns-for-direction(direction) = directional(direction, horizontal: 4, vertical: 2)
+
+/// Get number of~panel rows for~layout direction.
+#let rows-for-direction(direction) = directional(direction, horizontal: 2, vertical: 4)
+
 /// Custom `layout` that~provides panel size of~a~zine laid~out inside parent container.
-#let panel-layout(fn) = layout(size => {
+#let panel-layout(direction, fn) = layout(size => {
   let panel-size = (
-    width: size.width / 4,
-    height: size.height / 2,
+    width: size.width / columns-for-direction(direction),
+    height: size.height / rows-for-direction(direction),
   )
 
   panel-size-state.update(_ => panel-size)
@@ -14,21 +27,7 @@
   fn(panel-size)
 })
 
-/// Convert linear panel position (0..8) to~cartesian coordinates on~the~page (x: 0..4, y: 0..2).
-#let linear-to-cartesian(position) = {
-  let position = calc.rem(calc.rem(position, 8) + 8, 8)
-
-  let y = if position >= 3 and position < 7 { 0 } else { 1 }
-  let x = (
-    if position < 3 { position + 1 }
-    else if position < 7 { 7 - position }
-    else { position - 7 }
-  )
-
-  return (x: x, y: y)
-}
-
-/// Wrap fragments with~panel-sized boxes and~lay~them~out around~the~page in~linear‑space.
+/// Wrap fragments with~panel-sized boxes and~lay~them~out in~linear‑space.
 #let fragments-paged(..fragments, panel-size: none, start: 0) = {
   assert(panel-size != none)
 
@@ -45,14 +44,12 @@
     .map(((i, fragment)) => (
       start: start + i,
       span: 1,
-      skip: 0,
       fragment: box(width: panel-size.width, height: panel-size.height, fragment),
-      fragment-size: measure(fragment),
     ))
 }
 
-/// Lay~fragments~out on~a~continuous roll and~wind~that around the~page in~linear‑space.
-#let fragments-continuous(..fragments, panel-size: none, start: 0) = {
+/// Lay~fragments~out in~linear‑space.
+#let fragments-continuous(..fragments, direction: ltr, panel-size: none, start: 0) = {
   assert(panel-size != none)
   let fragments = fragments.pos()
 
@@ -62,47 +59,39 @@
     // Lay out fragments on a continuous roll.
     .fold((start, ()), ((start, roll), it) => {
       let fragment-size = measure(it)
-      let span = fragment-size.width / panel-size.width
+      let span = directional(
+        direction,
+        horizontal: fragment-size.width / panel-size.width,
+        vertical: fragment-size.height / panel-size.height,
+      )
       return (
         start + span,
-        (..roll, (start: start, span: span, fragment: it, fragment-size: fragment-size)),
+        (..roll, (start: start, span: span, fragment: it)),
       )
     })
     .at(1)
     // Trim the excess.
     .filter(it => it.start < end)
     .map(it => (..it, span: calc.min(end, it.start + it.span) - it.start))
-    // Split at seams.
-    .map(it => {
-      let start = it.start
+}
 
-      // TODO: Improve this.
-      let seam3 = calc.floor(start / 8) * 8 + 3
-      let seam7 = seam3 + 4
-      let seam32 = seam3 + 8
+/// Convert spans to~two~runs of~4~panels, one~for~each half of~the~page.
+#let spans-to-runs(spans) = {
+  let spans = spans
+    // Shift spans by one to avoid split after 7 and convert to 0..8.
+    .map(it => (..it, start: calc.rem-euclid(it.start + 1, 8)))
+    // Sort spans by start.
+    .sorted(by: (left, right) => left.start <= right.start)
 
-      let cut3 = start < seam3 and start + it.span > seam3
-      let cut7 = start < seam7 and start + it.span > seam7
-      let cut32 = start < seam32 and start + it.span > seam32
+  // If last span overlaps into the front, clone it to the front.
+  let spans = {
+    let last = spans.at(-1, default: (start: 0, span: 0))
+    if last.start + last.span > 8 { ((..last, start: last.start - 8), ..spans) } else { spans }
+  }
 
-      let span = (
-        if cut3 { seam3 - start } else if cut7 { seam7 - start } else if cut32 {
-          seam32 - start
-        } else { it.span }
-      )
+  // Split spans into two runs.
+  let run1 = spans.filter(it => it.start < 4)
+  let run2 = spans.filter(it => it.start + it.span > 4 or it.start >= 4)
 
-      return (
-        (..it, start: start, span: span, skip: 0),
-        ..if cut3 {
-          ((..it, start: seam3, span: it.span - (seam3 - start), skip: (seam3 - start)),)
-        },
-        ..if cut7 {
-          ((..it, start: seam7, span: it.span - (seam7 - start), skip: (seam7 - start)),)
-        },
-        ..if cut32 {
-          ((..it, start: seam32, span: it.span - calc.abs(seam32 - start), skip: (seam32 - start)),)
-        },
-      )
-    })
-    .join(default: ())
+  return (run1, run2)
 }

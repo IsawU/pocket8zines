@@ -14,6 +14,8 @@ I got inspired to build this package that does the layout for you.
   _Text can flow from one page to another._
 - **Allows combined pages**
   _Your cover art, table, or centerfold can run uninterrupted without complicated workarounds._
+- **Renders different layouts**
+  _Portrait and landscape is just as easy as right–to–left._
 
 ---
 
@@ -137,7 +139,7 @@ _See [`examples/zine.typ`](examples/zine.typ)._
 
 By default content will be wrapped in panel‑sized boxes.
 If you specify `freeform: true`, you can pass arbitrarily sized content,
-that will be laid out side by side.
+that will be laid out one next to another according to `direction` until the panels are filled.
 [_Configuring zines &rarr;_](#configuring-zines)
 
 ```typ
@@ -169,6 +171,19 @@ You can also pass a `dictionary` with keys:
 - `pages` The number of pages to lay out.
   The default `auto` will try to get the number of pages in the PDF file
   and attempt to fill the zine panels.
+
+#### `direction`
+
+By default pages are laid out left to right and spine is on the left side.
+Pass `ltr`, `rtl`, `ttb`, or `btt` to control the layout direction.
+Horizontal axis directions are for portrait zines, vertical axis for landscape ones.
+The start side of the direction is where the spine will be when looking at the front cover.
+
+#### `flip`
+
+The folded page edge is by default on the top side for portrait zines
+and on the right side for landscape ones.
+This can be changed by passing `true`.
 
 #### `start-at`
 

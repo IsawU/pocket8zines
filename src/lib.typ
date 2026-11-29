@@ -10,6 +10,3 @@
 #import "preview.typ": preview
 #import "template.typ": template
 #import "zine/zine.typ": panel-size, zine
-
-// TODO: binding side
-// TODO: layout direction, RTL, horizontal layouts

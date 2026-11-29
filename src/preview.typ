@@ -43,6 +43,10 @@
 ///       Overrides default `auto` where `start` is~either~2 or~3 if~`strokes-back` is~`true`.
 ///     - `pages` The~number of~pages to~lay~out.
 ///       Overrides default `auto` detection of~PDF page count.
+/// - direction (direction): Pass `ltr`, `rtl`, `ttb`, or `btt` to control the layout direction.
+///   Horizontal axis directions are for portrait zines, vertical axis for landscape ones.
+///   The start side of the direction is where the spine will be when looking at the front cover.
+/// - flip (bool): Controls on~which side of~the~pages the~centerline fold will~end~up.
 /// - start-at (int): Offset the~first panel placed.
 /// - stroke (stroke, none): Zine strokes setup. This~can~be:
 ///   - `none` for~no~strokes.
@@ -58,6 +62,8 @@
 /// -> content
 #let preview(
   pdf: none,
+  direction: ltr,
+  flip: false,
   start-at: 0,
   stroke: 0.5pt + black.transparentize(90%),
   strokes-back: false,
@@ -69,6 +75,8 @@
   zine(
     ..if pdf == none { () } else { range(pdf.pages).map(i => preview-page(i)) },
 
+    direction: direction,
+    flip: flip,
     freeform: true,
     start-at: start-at,
 

@@ -179,6 +179,8 @@ Pass `ltr`, `rtl`, `ttb`, or `btt` to control the layout direction.
 Horizontal axis directions are for portrait zines, vertical axis for landscape ones.
 The start side of the direction is where the spine will be when looking at the front cover.
 
+_See [`examples/landscape.typ`](examples/landscape.typ)._
+
 #### `flip`
 
 The folded page edge is by default on the top side for portrait zines

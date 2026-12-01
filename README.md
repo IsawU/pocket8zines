@@ -33,6 +33,7 @@ typst init @preview/pocket8zines:0.1.0
 
 Or begin with this example `template` usage:
 
+<!-- TEST: readme-examples/introduction -->
 ```typ
 #import "@preview/pocket8zines:0.1.0": template
 
@@ -87,6 +88,7 @@ Compile that document to a PDF file, pass its path to `#show: template(pdf
 and compile again to get a PDF with the laid out zine.
 [_Configuring zines &rarr;_](#configuring-zines)
 
+<!-- TEST: readme-examples/template1 -->
 ```typ
 #import "@preview/pocket8zines:0.1.0": template
 
@@ -104,7 +106,10 @@ and compile again to get a PDF with the laid out zine.
 You can create single‑page covers or centerfolds by setting up custom page size.
 You can use `panel-size()` for that.
 
+<!-- TEST: readme-examples/template2 -->
 ```typ
+#import "@preview/pocket8zines:0.1.0": panel-size
+
 #context page(width: panel-size().width * 2)[
   CENTERFOLD
 ]
@@ -118,7 +123,8 @@ Pass path to your PDF file in `preview(pdf: path("the-file.pdf"))`
 or specify how to treat the document by passing a dictionary.
 [_Configuring zines &rarr;_](#configuring-zines)
 
-```typ
+<!-- TEST: readme-examples/preview1 -->
+```typ no-run
 #import "@preview/pocket8zines:0.1.0": preview
 
 #set page(margin: 10mm, flipped: true)
@@ -143,6 +149,7 @@ If you specify `freeform: true`, you can pass arbitrarily sized content,
 that will be laid out one next to another according to `direction` until the panels are filled.
 [_Configuring zines &rarr;_](#configuring-zines)
 
+<!-- TEST: readme-examples/zine1 -->
 ```typ
 #import "@preview/pocket8zines:0.1.0": zine
 

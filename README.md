@@ -112,10 +112,10 @@ You can use `panel-size()` for that.
 
 ### Using `preview`
 
-Use `preview` to lay out prepared PDF documents as zines.
+Use `preview` to lay out existing PDF documents as zines.
 
-Pass path to your PDF file in `preview(pdf: path("the-file.pdf"))`.
-The PDF pages must be the correct size for the zine.
+Pass path to your PDF file in `preview(pdf: path("the-file.pdf"))`
+or specify how to treat the document by passing a dictionary.
 [_Configuring zines &rarr;_](#configuring-zines)
 
 ```typ
@@ -127,6 +127,7 @@ The PDF pages must be the correct size for the zine.
   pdf: (
     path: path("document.pdf"),
     start: 1,
+    fit: "contain",
   ),
 )
 ```
@@ -166,6 +167,8 @@ By default path is `none` which will render layout hints.
 You can also pass a `dictionary` with keys:
 
 - `path` The path to your PDF file as described above.
+- `fit` How to fit the pages to panels (`"contain"`, `"cover"`, `"stretch"`).
+  The default `none` uses inherent page sizes.
 - `start` The 1‑indexed PDF page to lay out first.
   The default `auto` will set this to either 2 or 3 if `strokes-back` is `true`.
 - `pages` The number of pages to lay out.

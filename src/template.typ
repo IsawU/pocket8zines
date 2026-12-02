@@ -30,6 +30,8 @@
 ///   - `path("path-to-your-file.pdf")` to~lay~out.
 ///   - `dictionary` of~the~following:
 ///     - `path` The~path to~your PDF~file or~`none` by~default.
+///     - `fit` How~to~fit the~pages to~panels (`"contain"`, `"cover"`, `"stretch"`)
+///       or~`none` to~use~inherent sizes.
 ///     - `start` The~1‑indexed PDF page to~start the~layout~on.
 ///       Overrides default `auto` where `start` is~either~2 or~3 if~`strokes-back` is~`true`.
 ///     - `pages` The~number of~pages to~lay~out.

@@ -3,7 +3,7 @@
 /// Provided functions:
 ///
 /// - `template` Document template for~authoring zines.
-/// - `preview` Create zines from~prepared PDF~files.
+/// - `preview` Create zines from~PDF~files.
 /// - `zine` Create zines from~content.
 /// - `panel-size` Get~the~size of~one~zine panel at~current location in~the~document.
 

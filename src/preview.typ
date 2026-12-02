@@ -14,6 +14,8 @@
 
   let path-value = value.at("path", default: none)
 
+  let fit-value = value.at("fit", default: none)
+
   let start-value = value.at("start", default: auto)
   let start-value = if start-value != auto { start-value } else { if strokes-back { 3 } else { 2 } }
 
@@ -25,12 +27,13 @@
 
   return (
     path: path-value,
+    fit: fit-value,
     start: start-value,
     pages: pages-value,
   )
 }
 
-/// Create zines from~prepared PDF~files.
+/// Create zines from~PDF~files.
 ///
 /// By~default `pdf` is~`none`, rendering a~blank zine with~page hints.
 ///
@@ -39,6 +42,8 @@
 ///   - `path("path-to-your-file.pdf")` to~lay~out.
 ///   - `dictionary` of~the~following:
 ///     - `path` The~path to~your PDF~file or~`none` by~default.
+///     - `fit` How~to~fit the~pages to~panels (`"contain"`, `"cover"`, `"stretch"`)
+///       or~`none` to~use~inherent sizes.
 ///     - `start` The~1‑indexed PDF page to~start the~layout~on.
 ///       Overrides default `auto` where `start` is~either~2 or~3 if~`strokes-back` is~`true`.
 ///     - `pages` The~number of~pages to~lay~out.
@@ -70,14 +75,20 @@
 ) = {
   let pdf = decode-pdf-argument(pdf, strokes-back: strokes-back)
 
-  let preview-page(page) = image(pdf.path, page: page + pdf.start, fit: "contain")
+  let freeform = pdf.fit == none
+  let page-count = if freeform { pdf.pages } else { calc.min(8, pdf.pages) }
+
+  let preview-page(page) = {
+    let args = if freeform { (:) } else { (width: 100%, height: 100%, fit: pdf.fit) }
+    image(pdf.path, ..args, page: page + pdf.start)
+  }
 
   zine(
-    ..if pdf == none { () } else { range(pdf.pages).map(i => preview-page(i)) },
+    ..if pdf == none { () } else { range(page-count).map(i => preview-page(i)) },
 
     direction: direction,
     flip: flip,
-    freeform: true,
+    freeform: freeform,
     start-at: start-at,
 
     strokes-back: strokes-back,
